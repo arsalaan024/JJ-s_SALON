@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Helmet } from 'react-helmet-async'
 import { loadTransformations } from '../services/supabase'
 
 const GALLERY_IMAGES = Array.from({ length: 19 }, (_, i) => `/images/work-${i + 1}.jpeg`)
@@ -10,7 +11,6 @@ export default function Work() {
   const [selectedImage, setSelectedImage] = useState(null)
 
   useEffect(() => {
-    document.title = "Our Work - JJ's Salon"
     try {
       const stored = JSON.parse(localStorage.getItem('jj_salon_work_photos') || '[]')
       setDynamicWork(stored)
@@ -19,6 +19,11 @@ export default function Work() {
 
   return (
     <main>
+      <Helmet>
+        <title>Portfolio & Latest Work – JJ's Salon Pune</title>
+        <meta name="description" content="View our portfolio of haircuts, styling, and bridal makeup. Real transformations from JJ's Salon in Pune." />
+        <link rel="canonical" href="https://www.jjsalon.in/work" />
+      </Helmet>
 
 
       <section className="transformations">
@@ -30,7 +35,7 @@ export default function Work() {
             {dynamicWork.map((item) => (
               <div key={item.id} className="transformation-card">
                 <div className="transformation-images" style={{ display: 'block' }}>
-                  <img src={item.file_url} alt={item.title || 'Work'} style={{ width: '100%', height: '300px', objectFit: 'cover', cursor: 'pointer' }} className="clickable-image" onClick={() => setSelectedImage(item.file_url)} />
+                  <img src={item.file_url} alt={item.title || 'Client hair style at JJ Salon Pune'} loading="lazy" style={{ width: '100%', height: '300px', objectFit: 'cover', cursor: 'pointer' }} className="clickable-image" onClick={() => setSelectedImage(item.file_url)} />
                 </div>
                 <div className="transformation-info">
                   <h4>{item.title || 'Client Style'}</h4>
@@ -42,7 +47,7 @@ export default function Work() {
             {GALLERY_IMAGES.map((src, i) => (
               <div key={`gallery-img-${i}`} className="transformation-card">
                 <div className="transformation-images" style={{ display: 'block' }}>
-                  <img src={src} alt={`Work ${i + 1}`} style={{ width: '100%', height: '300px', objectFit: 'cover', cursor: 'pointer' }} className="clickable-image" onClick={() => setSelectedImage(src)} />
+                  <img src={src} alt={`Hair and beauty work ${i + 1} at JJ's Salon Pune`} loading="lazy" style={{ width: '100%', height: '300px', objectFit: 'cover', cursor: 'pointer' }} className="clickable-image" onClick={() => setSelectedImage(src)} />
                 </div>
                 <div className="transformation-info">
                   <h4>Client Style</h4>

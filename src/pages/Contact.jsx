@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Helmet } from 'react-helmet-async'
 import DatePicker from 'react-datepicker'
 import 'react-datepicker/dist/react-datepicker.css'
 import PageBanner from '../components/PageBanner'
@@ -23,7 +24,6 @@ export default function Contact() {
   const today = new Date()
 
   useEffect(() => {
-    document.title = "Contact & Book - JJ's Salon"
     try { setQueuedCount(getQueueLength()) } catch (e) { /* ignore */ }
   }, [])
 
@@ -145,6 +145,11 @@ export default function Contact() {
 
   return (
     <main>
+      <Helmet>
+        <title>Contact & Location – JJ's Salon Pune</title>
+        <meta name="description" content="Visit JJ's Salon in Pune. Find our address, hours, and book an appointment today." />
+        <link rel="canonical" href="https://www.jjsalon.in/contact" />
+      </Helmet>
       <PageBanner
         title="Contact & Book"
         subtitle="Reach out to us or book your appointment directly online"

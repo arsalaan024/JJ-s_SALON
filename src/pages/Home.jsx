@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 
 const MARQUEE_ITEMS = Array(8).fill(
   ['Premium Beauty', 'Hair Styling', 'Bridal Makeup', 'Skin Care', 'Nail Art', 'JJ Salon Pune']
@@ -9,8 +10,6 @@ export default function Home() {
   const bannerRef = useRef(null)
 
   useEffect(() => {
-    document.title = "JJ's Salon - Premium Hair & Beauty Services"
-    
     let requestRef
     let currentScroll = window.scrollY
     let targetScroll = window.scrollY
@@ -39,51 +38,86 @@ export default function Home() {
     }
   }, [])
 
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "JJ's Salon",
+    "url": "https://www.jjsalon.in",
+    "telephone": "+91-9657311509",
+    "priceRange": "₹₹",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Shop no.5, Suncity Ambegaon, near Bhumkar Petrol pump",
+      "addressLocality": "Pune",
+      "addressRegion": "Maharashtra",
+      "postalCode": "411046",
+      "addressCountry": "IN"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "10:00",
+      "closes": "21:00"
+    }]
+  }
+
   return (
     <main>
+      <Helmet>
+        <title>JJ's Salon – Best Hair & Beauty Salon in Pune</title>
+        <meta name="description" content="JJ's Salon offers premium hair, skin & bridal beauty services in Pune. Book your appointment today and experience elegance reimagined." />
+        <link rel="canonical" href="https://www.jjsalon.in/" />
+        <script type="application/ld+json">
+          {JSON.stringify(schemaData)}
+        </script>
+      </Helmet>
+
       {/* ── Hero ──────────────────────────────────────────── */}
       <section className="hero-banner" ref={bannerRef}>
         <div className="banner-models">
           <img 
             src="/images/subject3.png" 
-            alt="Model 3" 
+            alt="Expert hair styling at JJ's Salon Pune" 
             className="banner-model model-m1" 
           />
           <img 
             src="/images/Subject7.png" 
-            alt="Model 7" 
+            alt="Professional bridal makeup artist in Pune" 
             className="banner-model model-m7" 
           />
           <img 
             src="/images/subject4.png" 
-            alt="Model 4" 
+            alt="Luxury skin treatment services Pune" 
             className="banner-model model-m2" 
           />
           <img 
             src="/images/Subject1.png" 
-            alt="Model 1" 
+            alt="JJ's Salon Pune - Premium Beauty Experience" 
             className="banner-model model-m3" 
           />
           <img 
             src="/images/subject2.png" 
-            alt="Model 2" 
+            alt="Modern haircut styles for women in Pune" 
             className="banner-model model-m4" 
           />
           <img 
             src="/images/subject5.png" 
-            alt="Model 5" 
+            alt="Elegant bridal beauty services Pune" 
             className="banner-model model-m5" 
           />
           <img 
             src="/images/Subject8.png" 
-            alt="Model 8" 
+            alt="Best beauty salon in Suncity Ambegaon Pune" 
             className="banner-model model-m6" 
           />
         </div>
 
         <div className="hero-content">
           <p className="hero-eyebrow">A TOUCH OF ELEGANCE, A COMMITMENT TO YOU.</p>
-          <h1 className="hero-title">JJ's SALON</h1>
+          <h1 className="hero-title">
+            JJ's SALON
+            <span className="visually-hidden"> - Best Hair & Beauty Salon in Pune</span>
+          </h1>
           <p className="hero-tagline">HAIR &bull; SKINCARE &bull; BEAUTY</p>
           <Link to="/services" className="hero-btn-glass">
             Book an appointment
@@ -98,7 +132,7 @@ export default function Home() {
             {/* Image side */}
             <div className="about-image-side">
               <div className="about-img-stack">
-                <img src="/images/jj%20salon%20ad.jpeg" alt="JJ Salon interior" />
+                <img src="/images/jj%20salon%20ad.jpeg" alt="Luxurious interior of JJ's Salon in Pune" loading="lazy" />
               </div>
             </div>
 
@@ -120,8 +154,9 @@ export default function Home() {
               <div className="owner-card">
                 <img
                   src="/images/jj%20salon%20ad.jpeg"
-                  alt="Janhvi Jana"
+                  alt="Janhvi Jana - Founder of JJ's Salon Pune"
                   className="owner-card-img"
+                  loading="lazy"
                 />
                 <div className="owner-card-info">
                   <h3>Janhvi Jana</h3>

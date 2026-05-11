@@ -37,7 +37,7 @@ const WalkingModel = () => {
       <div className="walking-model-shadow"></div>
       <img
         src={`/img/f${currentFrame}.png`}
-        alt="Walking Model"
+        alt="JJ's Salon Pune - Elegant model demonstrating beauty and style"
         className="walking-model-image"
         style={{
           transform: `translateX(${(currentFrame - 8) * 1.5}px)`,

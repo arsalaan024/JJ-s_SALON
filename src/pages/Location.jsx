@@ -1,13 +1,17 @@
 import { useEffect } from 'react'
+import { Helmet } from 'react-helmet-async'
 import PageBanner from '../components/PageBanner'
 
 export default function Location() {
-  useEffect(() => {
-    document.title = "Location - JJ's Salon"
-  }, [])
+  // SEO managed by Helmet
 
   return (
     <main>
+      <Helmet>
+        <title>Our Location in Pune – JJ's Salon</title>
+        <meta name="description" content="Find JJ's Salon in Suncity Ambegaon, Pune. View our address, contact details, and business hours." />
+        <link rel="canonical" href="https://www.jjsalon.in/location" />
+      </Helmet>
       <PageBanner
         title="Our Location"
         subtitle="Visit us in Pune for premium beauty services"

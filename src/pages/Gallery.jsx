@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Helmet } from 'react-helmet-async'
 
 const LOCAL_WORKPLACE_IMAGES = [
   { name: 'salon.jpeg', alt: 'Salon interior' },
@@ -15,7 +16,6 @@ export default function Gallery() {
   const [dynamicWorkplace, setDynamicWorkplace] = useState([])
 
   useEffect(() => {
-    document.title = "Our Workplace - JJ's Salon"
     try {
       const stored = JSON.parse(localStorage.getItem('jj_salon_workplace_photos') || '[]')
       setDynamicWorkplace(stored)
@@ -24,6 +24,11 @@ export default function Gallery() {
 
   return (
     <main>
+      <Helmet>
+        <title>Our Gallery & Workplace – JJ's Salon Pune</title>
+        <meta name="description" content="Take a tour of JJ's Salon in Pune. See our modern workplace and premium facilities." />
+        <link rel="canonical" href="https://www.jjsalon.in/gallery" />
+      </Helmet>
       {/* Gallery Grid */}
       <section className="gallery">
         <div className="container">

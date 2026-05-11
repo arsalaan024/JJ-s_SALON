@@ -1,8 +1,10 @@
 import { useEffect, useState, useCallback } from 'react'
+import { Helmet } from 'react-helmet-async'
 import PageBanner from '../components/PageBanner'
 import BookingCart from '../components/BookingCart'
 
 const SERVICES = [
+// ... (omitting for brevity in thought, but I'll replace the block)
   {
     icon: 'fa-tint',
     title: 'Hair Wash',
@@ -361,9 +363,7 @@ const SERVICES = [
 ]
 
 export default function Services() {
-  useEffect(() => {
-    document.title = "Our Services - JJ's Salon"
-  }, [])
+  // SEO managed by Helmet
 
   // Categorize services into three main sections
   const hairServices = SERVICES.filter(s =>
@@ -408,6 +408,11 @@ export default function Services() {
 
   return (
     <main>
+      <Helmet>
+        <title>Hair, Skin & Bridal Services – JJ's Salon Pune</title>
+        <meta name="description" content="Explore haircuts, hair color, facials, threading, and bridal makeup at JJ's Salon Pune." />
+        <link rel="canonical" href="https://www.jjsalon.in/services" />
+      </Helmet>
       <PageBanner
         title="Our Services"
         subtitle="Premium beauty treatments tailored to you"
